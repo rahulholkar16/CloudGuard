@@ -1,0 +1,98 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+remote-backend/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Lambda deployment
+*.zip
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# Generated Lambda packages
+*.zip
+infrastructure/build/
+
+# Python generated files
+__pycache__/
+*.pyc
+.venv/
+
+# Terraform generated files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Terraform working directory
+**/.terraform/
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+
+# Terraform plans
+tfplan
+*.tfplan
+
+# Local Terraform configuration
+*.tfvars
+*.tfvars.json
+
+# Generated Lambda packages
+infrastructure/build/
+*.zip
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Private keys
+*.pem
+*.key
+
+# CI/CD generated files
+reports/
+.scannerwork/
+
+# Terraform execution plans
+tfplan
+*.tfplan
+*.tfplan.json
