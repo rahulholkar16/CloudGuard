@@ -12,6 +12,8 @@ data "archive_file" "lambda_zip" {
 
 resource "aws_cloudwatch_log_group" "this" {
   # checkov:skip=CKV_AWS_338:Development environment uses 7-day retention for cost control.
+  # checkov:skip=CKV_AWS_158:CloudWatch Logs uses default server-side encryption without a customer-managed KMS key.
+
 
   name              = "/aws/lambda/${var.function_name}"
   retention_in_days = var.log_retention_days
@@ -22,6 +24,7 @@ resource "aws_cloudwatch_log_group" "this" {
 resource "aws_lambda_function" "this" {
   # checkov:skip=CKV_AWS_117:CloudGuard accesses AWS service APIs and does not require private VPC connectivity.
   # checkov:skip=CKV_AWS_272:Development deployment packages are validated through the trusted CI pipeline; AWS Signer integration is deferred.
+  # checkov:skip=CKV_AWS_173:Lambda environment variables use default AWS-managed encryption.
 
   function_name                  = var.function_name
   role                           = var.role_arn
