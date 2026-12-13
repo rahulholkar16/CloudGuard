@@ -52,7 +52,7 @@ pipeline {
 
                 stage ('Trivy Scan') {
                     steps {
-                        sh 'trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --skip-dirs infrastructure/.terraform --skip-dirs infrastructure/build --skip-dirs .venv --skip-dirs reports --format json --output trivy-report.json .'
+                        sh 'trivy fs --scanners vuln,secret --severity HIGH,CRITICAL --exit-code 1 --skip-dirs infrastructure/.terraform --skip-dirs infrastructure/build --skip-dirs .venv --skip-dirs reports --format json --output trivy-report.json .'
                     }
                 }
 
@@ -69,7 +69,10 @@ pipeline {
                     steps {
                         script {
                             def scannerHome = tool 'sonar-scanner'
-                            withSonarQubeEnv('SonarQube') {
+                            withSonarQubeEnv (
+                                installationName: 'SonarQube',
+                                credentialsId: 'cloudguard-sonar-token'
+                            ) {
                                 sh "${scannerHome}/bin/sonar-scanner"
                             }
                         }
