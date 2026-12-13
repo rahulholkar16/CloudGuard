@@ -6,6 +6,7 @@ pipeline {
     options {
         timestamps()
         disableConcurrentBuilds()
+        skipDefaultCheckout(true)
     }
 
     environment {
@@ -57,14 +58,20 @@ pipeline {
 
                 stage ('Checkov') {
                     steps {
-                        sh 'checkov --directory "$INFRA_DIR" --framework terraform --skip-path "$INFRA_DIR/.terraform" --output cli'
+                        sh '''
+                            export PATH="$HOME/.local/bin:$PATH"
+                            checkov --directory "$INFRA_DIR" --framework terraform --skip-path "$INFRA_DIR/.terraform" --output cli
+                        '''
                     }
                 }
 
                 stage ('Sonar-Qube Scan') {
                     steps {
-                        withSonarQubeEnv('SonarQube') {
-                            sh 'sonar-scanner'
+                        script {
+                            def scannerHome = tool 'sonar-scanner'
+                            withSonarQubeEnv('SonarQube') {
+                                sh "${scannerHome}/bin/sonar-scanner"
+                            }
                         }
                     }
                 }
