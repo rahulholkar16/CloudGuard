@@ -151,6 +151,22 @@ pipeline {
                 }
             }
         }
+
+        stage ('Smoke Testing') {
+            steps {
+                withCredentials([
+                    [
+                        $class: 'AmazonWebServicesCredentialsBinding',
+                        credentialsId: 'cloudguard-aws'
+                    ]
+                ]) {
+                    sh '''
+                        set +x
+                        ./scripts/smoke-test.sh
+                    '''
+                }
+            }
+        }
     }
 
     post {
