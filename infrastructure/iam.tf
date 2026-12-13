@@ -3,23 +3,23 @@ module "lambda_iam" {
     role_name           = "${local.name_prefix}-lambda-role"
     service_principal   = "lambda.amazonaws.com"
     managed_policy_arns = [
-            "arn:${local.partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
-            "arn:${local.partition}:iam::aws:policy/AWSXRayDaemonWriteAccess"
-        ]
+        "arn:${local.partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+        "arn:${local.partition}:iam::aws:policy/AWSXRayDaemonWriteAccess"
+    ]
     inline_policies = merge(
         local.lambda_policiy,
         {
-        for name, policy in {
-            RestrictedRemediation = jsonencode({
-            Version   = "2012-10-17"
-            Statement = local.remediation_statements
-            })
-        } : name => policy
+            for name, policy in {
+                RestrictedRemediation = jsonencode({
+                Version   = "2012-10-17"
+                Statement = local.remediation_statements
+                })
+            } : name => policy
 
-        if(
-            var.remediation_mode == "AUTO_REMEDIATE" &&
-            length(local.remediation_statements) > 0
-        )
+            if(
+                var.remediation_mode == "AUTO_REMEDIATE" &&
+                length(local.remediation_statements) > 0
+            )
         }
     )
 
@@ -36,29 +36,29 @@ module "scheduler_iam" {
 
     trust_conditions = {
         StringEquals = {
-        "aws:SourceAccount" = local.account_id
+            "aws:SourceAccount" = local.account_id
         }
 
         ArnEquals = {
-        "aws:SourceArn" = aws_scheduler_schedule_group.cloudguard.arn
+            "aws:SourceArn" = aws_scheduler_schedule_group.cloudguard.arn
         }
     }
 
     inline_policies = {
         LambdaInvocation = jsonencode({
-        Version = "2012-10-17"
+            Version = "2012-10-17"
 
-        Statement = [
-            {
-            Effect = "Allow"
+            Statement = [
+                {
+                    Effect = "Allow"
 
-            Action = [
-                "lambda:InvokeFunction"
+                    Action = [
+                        "lambda:InvokeFunction"
+                    ]
+
+                    Resource = module.cloudguard_lambda.function_arn
+                }
             ]
-
-            Resource = module.cloudguard_lambda.function_arn
-            }
-        ]
         })
     }
 
