@@ -48,6 +48,7 @@ module "cloudguard_lambda" {
   timeout                        = 60
   log_retention_days             = 7
   reserved_concurrent_executions = -1
+  dead_letter_target_arn         = module.alerts.topic_arn
 
   zip_output_path = abspath(
     "${path.root}/build/${local.name_prefix}-monitor.zip"

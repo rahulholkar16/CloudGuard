@@ -10,5 +10,9 @@ resource "aws_dynamodb_table" "this" {
 
   deletion_protection_enabled = var.deletion_protection
 
+  point_in_time_recovery {
+    enabled = true
+  }
+
   tags = var.tags
 }

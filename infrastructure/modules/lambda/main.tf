@@ -11,6 +11,8 @@ data "archive_file" "lambda_zip" {
 }
 
 resource "aws_cloudwatch_log_group" "this" {
+  #checkov:skip=CKV_AWS_338:Development environment uses 7-day retention for cost control.
+
   name              = "/aws/lambda/${var.function_name}"
   retention_in_days = var.log_retention_days
   tags              = var.tags
@@ -18,6 +20,9 @@ resource "aws_cloudwatch_log_group" "this" {
 
 
 resource "aws_lambda_function" "this" {
+  #checkov:skip=CKV_AWS_117:CloudGuard accesses AWS service APIs and does not require private VPC connectivity.
+  #checkov:skip=CKV_AWS_272:Development deployment packages are validated through the trusted CI pipeline; AWS Signer integration is deferred.
+  
   function_name                  = var.function_name
   role                           = var.role_arn
   runtime                        = var.runtime
@@ -36,6 +41,14 @@ resource "aws_lambda_function" "this" {
   logging_config {
     log_format = "Text"
     log_group  = aws_cloudwatch_log_group.this.name
+  }
+
+  dead_letter_config {
+    target_arn = var.dead_letter_target_arn
+  }
+
+  tracing_config {
+    mode = "Active"
   }
 
   tags = var.tags

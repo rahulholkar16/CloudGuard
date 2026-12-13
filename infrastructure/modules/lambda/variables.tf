@@ -65,3 +65,8 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "dead_letter_target_arn" {
+  description = "ARN of the dead letter destination"
+  type        = string
+}
