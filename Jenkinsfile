@@ -124,7 +124,7 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        terraform -chdir="$INFRA_DIR" plan -input=false -out=tfplan
+                        terraform -chdir="$INFRA_DIR" plan -input=false -var-file="$TFVARS_FILE" -out=tfplan
                     '''
                 }
             }
@@ -167,7 +167,7 @@ pipeline {
                 withCredentials([
                     [
                         $class: 'AmazonWebServicesCredentialsBinding',
-                        credentialsId: 'cloudguard-aws'
+                        credentialsId: 'aws_id'
                     ]
                 ]) {
                     sh '''
