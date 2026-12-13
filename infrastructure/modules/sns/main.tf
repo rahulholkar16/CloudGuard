@@ -1,6 +1,6 @@
 resource "aws_sns_topic" "this" {
   # checkov:skip=CKV_AWS_26:Development topic contains non-secret operational alerts.
-  
+
   name         = var.topic_name
   display_name = var.display_name
   fifo_topic   = false

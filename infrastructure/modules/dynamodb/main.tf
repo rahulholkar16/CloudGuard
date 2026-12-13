@@ -1,6 +1,6 @@
 resource "aws_dynamodb_table" "this" {
   # checkov:skip=CKV_AWS_119:Development tables use default AWS-owned encryption to avoid additional KMS charges.
-  
+
   name         = var.table_name
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = var.hash_key

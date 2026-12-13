@@ -1,6 +1,6 @@
 resource "aws_scheduler_schedule" "this" {
   # checkov:skip=CKV_AWS_297:EventBridge Scheduler uses default AWS-owned encryption for development.
-  
+
   name       = var.schedule_name
   group_name = var.group_name
 
