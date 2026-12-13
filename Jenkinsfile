@@ -44,13 +44,13 @@ pipeline {
         stage ('Security Scan') {
             parallel {
                 stage ('Gitleaks Scan') {
-                    step {
+                    steps {
                         sh 'gitleaks detect --source . --report-path=gitleaks-report.json --report-format=json'
                     }
                 }
 
                 stage ('Trivy Scan') {
-                    step {
+                    steps {
                         sh 'trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --skip-dirs infrastructure/.terraform --skip-dirs infrastructure/build --skip-dirs .venv --skip-dirs reports --format json --output trivy-report.json .'
                     }
                 }
